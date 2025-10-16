@@ -3,6 +3,8 @@ import { Eye, EyeOff } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { loginUser } from '../../../services/authService'; // 👈 Importás la función
 import { toast } from 'react-toastify'; // 👈 al inicio
+import { IconButton, InputAdornment, TextField } from '@mui/material';
+
 
 export default function LoginForm() {
     const [email, setEmail] = useState('');
@@ -52,38 +54,43 @@ export default function LoginForm() {
 
                 {/* EMAIL */}
                 <div className="input-group">
-                    <input
+                    <TextField
+                        label="Correo electrónico"
                         type="email"
-                        autoComplete="email"
-                        placeholder="Correo electrónico"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className={errors.email ? 'input-error' : ''}
+                        error={Boolean(errors.email)}
+                        helperText={errors.email}
                     />
                     {errors.email && <span className="error-text">{errors.email}</span>}
                 </div>
 
                 {/* CONTRASEÑA */}
                 <div className="input-group">
-                    <div className="password-wrapper">
-                        <input
-                            type={showPassword ? 'text' : 'password'}
-                            placeholder="Contraseña"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            className={errors.password ? 'input-error' : ''}
-                        />
-                        <button
-                            type="button"
-                            className="toggle-password"
-                            onClick={togglePassword}
-                            aria-label="Mostrar u ocultar contraseña"
-                        >
-                            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                        </button>
-                    </div>
-                    {errors.password && <span className="error-text">{errors.password}</span>}
+                    <TextField
+                        label="Contraseña"
+                        type={showPassword ? 'text' : 'password'}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        error={Boolean(errors.password)}
+                        helperText={errors.password}
+                        fullWidth
+                        InputProps={{
+                            endAdornment: (
+                                <InputAdornment position="end">
+                                    <IconButton
+                                        onClick={togglePassword}
+                                        edge="end"
+                                        aria-label="Mostrar u ocultar contraseña"
+                                    >
+                                        {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                                    </IconButton>
+                                </InputAdornment>
+                            ),
+                        }}
+                    />
                 </div>
+
 
             </div>
 
