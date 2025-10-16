@@ -1,0 +1,64 @@
+/* src/modules/ext/pages/InicioCandidato.css */
+
+.candidato-container {
+    max-width: 800px;
+    /*margin: 2rem auto;*/
+    padding: 1rem;
+    font-family: 'Segoe UI', sans-serif;
+    color: #333;
+}
+
+.perfil-card {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.perfil-card h2 {
+    margin-top: 0;
+    color: #2c3e50;
+}
+
+.perfil-card a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.perfil-card a:hover {
+    text-decoration: underline;
+}
+
+.perfil-detalle {
+    margin-top: 1rem;
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 6px;
+    border: 1px dashed #ccc;
+}
+
+.postulaciones-section h3 {
+    margin-bottom: 1rem;
+    color: #2c3e50;
+}
+
+.postulaciones-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.postulacion-card {
+    background-color: #fff;
+    border: 1px solid #eee;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    transition: box-shadow 0.3s;
+}
+
+.postulacion-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
