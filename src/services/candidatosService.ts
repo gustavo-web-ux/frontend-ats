@@ -2,6 +2,14 @@ import axios, { AxiosError } from 'axios';
 
 const API_URL = 'http://localhost:4050'; // o tu variable de entorno
 
+export interface RegisterCandidatoDto {
+    name: string;
+    email: string;
+    password: string;
+    telefono?: string;
+    cvUrl?: string;
+}
+
 export async function loginCandidato(email: string, password: string) {
     try {
         const res = await axios.post(`${API_URL}/auth/candidatos/login`, {
@@ -60,5 +68,78 @@ export async function logoutCandidato() {
         // localStorage.removeItem('tipoUsuario');
         // localStorage.removeItem('usuario');
         window.location.href = '/login';
+    }
+}
+
+export async function registerCandidato(data: RegisterCandidatoDto) {
+    try {
+        const res = await axios.post(`${API_URL}/auth/candidatos/register`, data, {
+            withCredentials: true,
+        });
+
+        return res.data; // puede ser el candidato, token, o un mensaje
+    } catch (error) {
+        const err = error as AxiosError<{ message?: string }>;
+        const message = err.response?.data?.message || 'Error al registrar candidato';
+        throw new Error(message);
+    }
+}
+
+export async function uploadAvatar(avatarFile: File): Promise<{ message: string, filename: string, url: string }> {
+    const formData = new FormData();
+    formData.append('avatar', avatarFile);
+
+    try {
+        const res = await axios.post(`${API_URL}/auth/candidatos/avatar`, formData, {
+            withCredentials: true,
+            headers: {
+                'Content-Type': 'multipart/form-data',
+            },
+        });
+
+        return res.data; // { message, filename, url }
+    } catch (error) {
+        const err = error as AxiosError<{ message?: string }>;
+        const message = err.response?.data?.message || 'Error al subir avatar';
+        throw new Error(message);
+    }
+}
+
+export async function uploadCV(cvFile: File): Promise<{ message: string, filename: string, url: string }> {
+    const formData = new FormData();
+    formData.append('cv', cvFile);
+
+    try {
+        const res = await axios.post(`${API_URL}/auth/candidatos/cv`, formData, {
+            withCredentials: true,
+            headers: {
+                'Content-Type': 'multipart/form-data',
+            },
+        });
+
+        return res.data; // { message, filename, url }
+    } catch (error) {
+        const err = error as AxiosError<{ message?: string }>;
+        const message = err.response?.data?.message || 'Error al subir el CV';
+        throw new Error(message);
+    }
+}
+
+export async function uploadTempCV(cvFile: File): Promise<{ message: string, filename: string, url: string }> {
+    const formData = new FormData();
+    formData.append('cv', cvFile);
+
+    try {
+        const res = await axios.post(`${API_URL}/auth/candidatos/cv-temp`, formData, {
+            headers: {
+                'Content-Type': 'multipart/form-data',
+            },
+        });
+
+        return res.data; // { message, filename, url }
+    } catch (error) {
+        const err = error as AxiosError<{ message?: string }>;
+        const message = err.response?.data?.message || 'Error al subir el CV';
+        throw new Error(message);
     }
 }

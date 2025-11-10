@@ -9,6 +9,7 @@ const API_URL = 'http://localhost:4050'; // ajustá según .env
  * @param password - Contraseña del usuario
  * @param tenantSlug - Slug del tenant (opcional)
  */
+
 export async function loginUser(
     email: string,
     password: string,
@@ -42,6 +43,25 @@ export async function getUsersByRole(page = 1, limit = 10) {
             throw new Error('No tienes permisos para ver esta información');
         }
         throw new Error('Error al obtener los usuarios');
+    }
+}
+
+export async function validateSession() {
+    try {
+        const response = await axios.get(`${API_URL}/auth/validate`, {
+            withCredentials: true,
+        });
+
+        const user = response.data.user;
+        //console.log('Usuario obtenido en validateSession:', user);
+
+        return user;
+    } catch (error: any) {
+        if (error.response?.status === 401) {
+            console.warn('Token inválido o expirado');
+            return null;
+        }
+        throw new Error('Error al validar la sesión');
     }
 }
 

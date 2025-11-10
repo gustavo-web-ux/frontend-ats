@@ -7,8 +7,8 @@ body {
 
 .vacantes-container {
     padding: 1rem;
-    max-width: 1200px;
-    margin: 0 auto;
+    /*max-width: 1200px;*/
+    margin: 0 12px;
 }
 
 .vacantes-container h2 {
@@ -27,6 +27,14 @@ body {
     margin-top: 0.5rem;
 }
 
+.ya-postulado-msg {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 8px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+}
 
 
 .loading {
