@@ -32,7 +32,8 @@ export default function CandidatoLayout() {
 
     return (
         <div className={`layout ${collapsed ? 'collapsed' : ''}`}>
-            <Sidebar collapsed={collapsed} userRoles={['candidato']} />
+            <Sidebar collapsed={collapsed} userRoles={['candidato']} tipoUsuario={candidato.tipoUsuario} />
+
             <div className="main-content">
                 <Navbar onToggleSidebar={toggleSidebar} />
                 <div className="page-content">

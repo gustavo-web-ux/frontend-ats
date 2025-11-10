@@ -1,9 +1,11 @@
 // src/components/Layout/Sidebar.jsx
 import { Link, useLocation } from 'react-router-dom';
-import { menuItems } from './menuItems'; // Ajusta ruta si es necesario
+import { getMenuItems } from './menuItems'; // Ajusta ruta si es necesario
 
-export default function Sidebar({ collapsed, userRoles = [] }) {
+export default function Sidebar({ collapsed, userRoles = [], tipoUsuario = 'corporativo' }) {
     const location = useLocation();
+
+    const menuItems = getMenuItems(tipoUsuario);
 
     const visibleItems = menuItems.filter(item => {
         // Si no tiene restricciones → visible para todos

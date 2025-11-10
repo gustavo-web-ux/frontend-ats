@@ -1,15 +1,18 @@
-// src/services/authUtils.ts
 import { getCurrentUser } from './authService';
+import { getCurrentCandidato } from './candidatosService';
 
-/**
- * Verifica si el usuario tiene una sesión activa.
- * Devuelve true o false según el resultado del backend.
- */
 export async function isAuthenticated(): Promise<boolean> {
     try {
+        // Primero intento usuario corporativo
         await getCurrentUser();
         return true;
     } catch {
-        return false;
+        try {
+            // Si falla, intento candidato
+            const candidato = await getCurrentCandidato();
+            return !!candidato;
+        } catch {
+            return false;
+        }
     }
 }

@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { loginCandidato } from '../../../services/candidatosService'; // 👈 usarás tu login del backend
 import { toast } from 'react-toastify';
 import { IconButton, InputAdornment, TextField } from '@mui/material';
+import { Link } from 'react-router-dom';
 
 export default function LoginCandidatoForm() {
     const [email, setEmail] = useState('');
@@ -26,7 +27,7 @@ export default function LoginCandidatoForm() {
 
         try {
             const result = await loginCandidato(email, password); // 👈 capturás resultado
-            console.log('🔐 Respuesta login:', result);
+            //console.log('🔐 Respuesta login:', result);
 
             // Guardás tipo de usuario en localStorage
             localStorage.setItem('tipoUsuario', 'candidato'); // lo sabés porque usaste ese endpoint
@@ -91,13 +92,14 @@ export default function LoginCandidatoForm() {
 
             <button type="submit" className="submit-button">Ingresar</button>
 
-            {/* 👉 ENLACE A REGISTRO */}
+
             <p style={{ marginTop: '1rem', fontSize: '1rem', textAlign: 'center' }}>
                 ¿No tenés cuenta?{' '}
-                <a href="/registro-candidato" style={{ fontWeight: 'bold', color: '#007bff' }}>
-                    Registraste
-                </a>
+                <Link to="/registro" style={{ fontWeight: 'bold', color: '#007bff', textDecoration: 'none' }}>
+                    Registrate
+                </Link>
             </p>
+
         </form>
     );
 }
